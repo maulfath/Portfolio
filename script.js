@@ -157,4 +157,47 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   });
+
+  // Interactive Dashboard Embed Modal (Looker Studio)
+  const dashboardModal = document.getElementById('dashboardModal');
+  const dashboardModalIframe = document.getElementById('dashboardModalIframe');
+  const dashboardModalTitle = document.getElementById('dashboardModalTitle');
+  const dashboardExternalLink = document.getElementById('dashboardExternalLink');
+  const dashboardModalClose = document.getElementById('dashboardModalClose');
+  const dashboardModalBackdrop = document.getElementById('dashboardModalBackdrop');
+
+  const openDashboardModal = (embedUrl, externalUrl, title) => {
+    if (!dashboardModal || !dashboardModalIframe) return;
+    dashboardModalIframe.src = embedUrl;
+    if (dashboardModalTitle && title) dashboardModalTitle.textContent = title;
+    if (dashboardExternalLink && externalUrl) dashboardExternalLink.href = externalUrl;
+    dashboardModal.classList.add('open');
+    dashboardModal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  };
+
+  const closeDashboardModal = () => {
+    if (!dashboardModal) return;
+    dashboardModal.classList.remove('open');
+    dashboardModal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    if (dashboardModalIframe) dashboardModalIframe.src = '';
+  };
+
+  document.querySelectorAll('[data-dashboard-embed]').forEach(trigger => {
+    trigger.addEventListener('click', () => {
+      const embedUrl = trigger.getAttribute('data-dashboard-embed');
+      const externalUrl = trigger.getAttribute('data-dashboard-url');
+      const title = trigger.getAttribute('data-dashboard-title');
+      if (embedUrl) openDashboardModal(embedUrl, externalUrl, title);
+    });
+  });
+
+  if (dashboardModalClose) dashboardModalClose.addEventListener('click', closeDashboardModal);
+  if (dashboardModalBackdrop) dashboardModalBackdrop.addEventListener('click', closeDashboardModal);
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && dashboardModal && dashboardModal.classList.contains('open')) {
+      closeDashboardModal();
+    }
+  });
 });

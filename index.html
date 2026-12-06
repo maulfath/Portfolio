@@ -32,7 +32,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800;900&family=Space+Grotesk:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=14">
+  <link rel="stylesheet" href="style.css?v=15">
 </head>
 
 <body>
@@ -847,7 +847,48 @@
 
         <div class="projects-grid">
 
-          <!-- PROJECT 1: Superstore Executive Power BI Dashboard -->
+          <!-- PROJECT 1: Tokopedia Marketplace Quality & CX Analytics (BigQuery & Looker Studio) -->
+          <article class="project-card">
+            <div>
+              <div class="project-preview" aria-label="Tokopedia Marketplace Analytics Looker Studio Preview">
+                <div class="project-preview-bar">
+                  <div class="preview-dots"><span></span><span></span><span></span></div>
+                </div>
+                <a href="tokopedia_looker_preview.png" target="_blank"
+                  rel="noopener noreferrer" class="preview-media" title="Tokopedia Marketplace Quality &amp; CX Analytics — 3-Page Interactive Looker Studio Dashboard">
+                  <img src="tokopedia_looker_preview.png" alt="Tokopedia Marketplace Quality and Customer Experience Analytics Looker Studio Dashboard"
+                    loading="lazy">
+                </a>
+              </div>
+
+              <div class="project-category">Cloud Data Warehouse &amp; Interactive BI</div>
+              <h3>Tokopedia Marketplace Quality &amp; CX Analytics (BigQuery &amp; Looker Studio)</h3>
+              <p class="project-desc">
+                End-to-end analytics pipeline on 40,607 Indonesian e-commerce reviews across 3,664 products and 158 shops (221,156 unique units sold). Built a fan-out-free Star Schema in Google BigQuery, ran Voice of Customer NLP, statistical hypothesis tests, and K-Means clustering (k=4) in Python, powering a live 3-page interactive Looker Studio dashboard.
+              </p>
+              <div class="project-tags">
+                <span class="tag">Google BigQuery</span>
+                <span class="tag">Looker Studio</span>
+                <span class="tag">Python (K-Means &amp; NLP)</span>
+                <span class="tag">Star Schema</span>
+                <span class="tag">Statistical Tests</span>
+              </div>
+            </div>
+            <div class="project-links">
+              <button type="button" class="btn-sm btn-sm-primary"
+                data-dashboard-embed="https://lookerstudio.google.com/embed/reporting/a5efc291-2ee8-4f0b-922c-20343d76950e/page/TcdEG"
+                data-dashboard-url="https://lookerstudio.google.com/reporting/a5efc291-2ee8-4f0b-922c-20343d76950e"
+                data-dashboard-title="Tokopedia Marketplace Quality &amp; CX Analytics (Live Looker Studio)">
+                Live Dashboard (Interactive) &nearr;
+              </button>
+              <a class="btn-sm btn-sm-ghost" href="https://lookerstudio.google.com/reporting/a5efc291-2ee8-4f0b-922c-20343d76950e"
+                target="_blank" rel="noopener noreferrer" title="Open Fullscreen in Looker Studio">
+                Fullscreen &nearr;
+              </a>
+            </div>
+          </article>
+
+          <!-- PROJECT 2: Superstore Executive Power BI Dashboard -->
           <article class="project-card">
             <div>
               <div class="project-preview" aria-label="Superstore Executive Power BI Dashboard Preview">
@@ -2321,6 +2362,34 @@
     </div>
   </div>
 
+  <!-- Interactive Dashboard Embed Modal -->
+  <div id="dashboardModal" class="dashboard-modal" aria-hidden="true" role="dialog" aria-modal="true"
+    aria-labelledby="dashboardModalTitle">
+    <div class="dashboard-modal-backdrop" id="dashboardModalBackdrop"></div>
+    <div class="dashboard-modal-content">
+      <div class="dashboard-modal-header">
+        <div class="dashboard-modal-heading">
+          <span class="dashboard-live-dot" aria-hidden="true"></span>
+          <h3 id="dashboardModalTitle">Interactive Looker Studio Dashboard</h3>
+        </div>
+        <div class="dashboard-modal-actions">
+          <a id="dashboardExternalLink" class="dashboard-ext-btn"
+            href="https://lookerstudio.google.com/reporting/a5efc291-2ee8-4f0b-922c-20343d76950e"
+            target="_blank" rel="noopener noreferrer">
+            Open Fullscreen &nearr;
+          </a>
+          <button type="button" class="dashboard-modal-close" id="dashboardModalClose"
+            aria-label="Close Dashboard">&times;</button>
+        </div>
+      </div>
+      <div class="dashboard-modal-body">
+        <iframe id="dashboardModalIframe" title="Tokopedia Marketplace Analytics — Interactive Looker Studio Dashboard"
+          src="" frameborder="0" allowfullscreen
+          sandbox="allow-storage-access-by-user-activation allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"></iframe>
+      </div>
+    </div>
+  </div>
+
   <!-- Floating Back to Top Button -->
   <button id="backToTop" class="back-to-top" aria-label="Back to top" title="Back to top">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
@@ -2329,7 +2398,7 @@
     </svg>
   </button>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=2"></script>
 </body>
 
 </html>
